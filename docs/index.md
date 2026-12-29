@@ -54,6 +54,7 @@ VS Code の拡張機能で Claude Code を使うための、インストール�
 | [課題と対策](team/challenges.md) | 品質のばらつき、レビュー負荷などの課題と、Skills などの対策 |
 | [CLAUDE.md と設定](team/claude-md.md) | 規約の共有、権限の設定 |
 | [Skills とサブエージェント](team/skills.md) | 手順書のコマンド化、役割を限定したエージェント |
+| [完成版定義：チームスクリプト開発](team/script-dev.md) | そのまま使える CLAUDE.md、Skills、サブエージェントの一式と使い方 |
 | [Hooks](team/hooks.md) | 例外のないルールの強制、自動確認 |
 | [MCP とプラグイン](team/mcp-plugins.md) | 外部ツールの共通化、配布 |
 | [GitHub Actions](team/github-actions.md) | PR 上での利用、自動レビュー |

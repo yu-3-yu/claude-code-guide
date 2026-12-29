@@ -73,6 +73,7 @@ nav:
       - Hooks: team/hooks.md
       - MCP とプラグイン: team/mcp-plugins.md
       - GitHub Actions: team/github-actions.md
+      - 完成版定義（スクリプト開発）: team/script-dev.md
       - 事例集: team/cases.md
   - 活用のコツ:
       - Boris Cherny 氏の12のコツ: tips/index.md
