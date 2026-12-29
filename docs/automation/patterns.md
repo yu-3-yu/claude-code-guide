@@ -8,9 +8,9 @@
 !!! info "このページの印"
     | 印 | 意味 |
     |---|---|
-    | ✅ | 公式ドキュメントに、コマンドの例がある |
-    | 📝 | 公式に説明はあるが、コマンドの例はない |
-    | 💡 | このサイトのために私が作った案（**未検証**） |
+    | <span class="badge badge-ok">例あり</span> | 公式ドキュメントに、コマンドの例がある |
+    | <span class="badge badge-note">説明のみ</span> | 公式に説明はあるが、コマンドの例はない |
+    | <span class="badge badge-idea">案（未検証）</span> | このサイトのために私が作った案（**未検証**） |
 
     公式の例は bash の書き方です。PowerShell では、パイプや引用符の書き方が変わります。
     コマンドの正確な書き方は、各出典を確認してください。
@@ -19,10 +19,10 @@
 
 | パターン | 印 |
 |---|---|
-| 1回だけ質問する | ✅ |
-| ツールを許可して作業させる | ✅ |
-| ログを渡して、原因を聞く | ✅ |
-| Git の履歴を要約する | ✅ |
+| 1回だけ質問する | <span class="badge badge-ok">例あり</span> |
+| ツールを許可して作業させる | <span class="badge badge-ok">例あり</span> |
+| ログを渡して、原因を聞く | <span class="badge badge-ok">例あり</span> |
+| Git の履歴を要約する | <span class="badge badge-ok">例あり</span> |
 
 ```bash
 # 1回だけ質問する
@@ -45,12 +45,12 @@ git log --oneline -20 | claude -p "summarize these recent commits"
 
 | パターン | 印 |
 |---|---|
-| npm スクリプトで、誤字を検査する | ✅ |
-| PR の脆弱性をレビューする | ✅ |
-| 確認が必要な操作は拒否する | ✅ |
-| 厳しく制限した CI（`--permission-mode dontAsk`。公式の説明：締めつけた CI 向け） | 📝 |
-| 編集だけを許可する | ✅ |
-| ステージした変更をコミットする | ✅ |
+| npm スクリプトで、誤字を検査する | <span class="badge badge-ok">例あり</span> |
+| PR の脆弱性をレビューする | <span class="badge badge-ok">例あり</span> |
+| 確認が必要な操作は拒否する | <span class="badge badge-ok">例あり</span> |
+| 厳しく制限した CI（`--permission-mode dontAsk`。公式の説明：締めつけた CI 向け） | <span class="badge badge-note">説明のみ</span> |
+| 編集だけを許可する | <span class="badge badge-ok">例あり</span> |
+| ステージした変更をコミットする | <span class="badge badge-ok">例あり</span> |
 
 ```bash
 # npm スクリプトで誤字を検査する（package.json の scripts に書き、npm run lint:claude で実行）
@@ -74,16 +74,16 @@ claude -p "Look at my staged changes and create an appropriate commit" --allowed
 読み取り専用の検査では、**権限を最小にできる**書き方です。
 
 ### プラグインやMCPの読み込みを確認する
-`system/init` というイベントの `plugin_errors` と `mcp_server_errors` を調べ、空でなければ失敗させる、という CI の門番が公式に説明されています（📝）。
+`system/init` というイベントの `plugin_errors` と `mcp_server_errors` を調べ、空でなければ失敗させる、という CI の門番が公式に説明されています（<span class="badge badge-note">説明のみ</span>）。
 
 ## 3. 構造化された出力
 
 | パターン | 印 |
 |---|---|
-| JSON で受け取る | ✅ |
-| スキーマに沿った出力（`--json-schema`） | ✅ |
-| ストリーミング | ✅ |
-| 費用の記録（JSON の `total_cost_usd` を読む） | 📝 |
+| JSON で受け取る | <span class="badge badge-ok">例あり</span> |
+| スキーマに沿った出力（`--json-schema`） | <span class="badge badge-ok">例あり</span> |
+| ストリーミング | <span class="badge badge-ok">例あり</span> |
+| 費用の記録（JSON の `total_cost_usd` を読む） | <span class="badge badge-note">説明のみ</span> |
 
 ```bash
 # JSON で受け取り、本文だけ取り出す
@@ -104,9 +104,9 @@ claude -p "Explain recursion" --output-format stream-json --verbose --include-pa
 
 | パターン | 印 |
 |---|---|
-| 直前の会話を続ける | ✅ |
-| セッション ID を保存して再開する | ✅ |
-| 背景作業の結果も読む | ✅ |
+| 直前の会話を続ける | <span class="badge badge-ok">例あり</span> |
+| セッション ID を保存して再開する | <span class="badge badge-ok">例あり</span> |
+| 背景作業の結果も読む | <span class="badge badge-ok">例あり</span> |
 
 ```bash
 # 直前の会話を続ける
@@ -127,12 +127,12 @@ claude -p "Run the test suite in the background and report the result" --allowed
 
 | パターン | 内容 | 印 |
 |---|---|---|
-| 毎日のレポート | `schedule` の cron で、前日のコミットと Issue を要約する | ✅ |
-| `@claude` に応答する | コメントの `@claude` で起動する対話モード | ✅ |
-| PR の自動レビュー | `prompt: "/code-review:code-review --comment <PR の番号>"` | ✅ |
-| ターン数を絞る | `claude_args: "--max-turns 5 --model claude-sonnet-5 ..."` | ✅ |
-| 背景作業の待ち時間を延ばす | `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=1800000 claude -p "<prompt>"`（30分） | ✅ |
-| スクリプト向けの軽量モード | `claude --bare -p "Summarize README.md" --allowedTools "Read"` | ✅ |
+| 毎日のレポート | `schedule` の cron で、前日のコミットと Issue を要約する | <span class="badge badge-ok">例あり</span> |
+| `@claude` に応答する | コメントの `@claude` で起動する対話モード | <span class="badge badge-ok">例あり</span> |
+| PR の自動レビュー | `prompt: "/code-review:code-review --comment <PR の番号>"` | <span class="badge badge-ok">例あり</span> |
+| ターン数を絞る | `claude_args: "--max-turns 5 --model claude-sonnet-5 ..."` | <span class="badge badge-ok">例あり</span> |
+| 背景作業の待ち時間を延ばす | `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=1800000 claude -p "<prompt>"`（30分） | <span class="badge badge-ok">例あり</span> |
+| スクリプト向けの軽量モード | `claude --bare -p "Summarize README.md" --allowedTools "Read"` | <span class="badge badge-ok">例あり</span> |
 
 - `--bare` は、公式が「スクリプトと SDK 呼び出しの推奨モード」とし、将来 `-p` の既定になる予定だと書いています。`ANTHROPIC_API_KEY` が必要です。
 - `-p` の自動モードは、**自分で `--permission-mode auto` を指定する必要がある**と、2026年12月のブログに書かれています。
@@ -147,7 +147,7 @@ Python と TypeScript 以外の言語から、同じ仕組みを使う方法と�
 
 ## 7. 大規模な作業：複数のセッションを束ねる
 
-Anthropic のブログには、大規模なコード移行で、**スクリプトが複数のエージェントを束ねる**考え方が紹介されています（コマンドの例はなく、📝）。
+Anthropic のブログには、大規模なコード移行で、**スクリプトが複数のエージェントを束ねる**考え方が紹介されています（コマンドの例はなく、<span class="badge badge-note">説明のみ</span>）。
 
 - 「完了」を、**出力のファイルがディスクにあるか**で判定する。これなら、途中で止まっても、続きから再開できる。
 - 未処理のファイルを**バッチに分けて**、実装を担当するエージェントに渡す。
@@ -164,7 +164,7 @@ Anthropic のブログには、大規模なコード移行で、**スクリプ�
     公式の例を、このサイト向けに置き換えた案です。**実行して検証していません。**
     最初は小さな対象で、`--max-turns` と `--max-budget-usd` を小さくして試してください。
 
-### 日本語の校正（誤字検査の応用）💡
+### 日本語の校正（誤字検査の応用）<span class="badge badge-idea">案（未検証）</span>
 
 公式の「誤字を検査する」例を、日本語の文書向けに置き換えます。差分だけを渡すので、読み取りの権限は要りません。
 
@@ -172,7 +172,7 @@ Anthropic のブログには、大規模なコード移行で、**スクリプ�
 git diff origin/main...HEAD -- docs/ | claude -p "あなたは日本語の校正担当です。差分に追加された文章の、誤字、表記ゆれ、です・ます調の乱れだけを一覧にしてください。文章の好みは指摘しないでください。" --max-turns 3
 ```
 
-### 数値の整合性レビュー（PR レビューの応用）💡
+### 数値の整合性レビュー（PR レビューの応用）<span class="badge badge-idea">案（未検証）</span>
 
 公式の「PR の脆弱性レビュー」と同じ形で、観点だけを変えます。
 
@@ -180,7 +180,7 @@ git diff origin/main...HEAD -- docs/ | claude -p "あなたは日本語の校正
 git diff origin/main...HEAD | claude -p --append-system-prompt "あなたは、このサイトの数値の整合性を点検する担当です。料金、モデル名、プランの数値が、docs/models/ と html-samples/ で食い違っていないかを見てください。" --output-format json
 ```
 
-### 全ページの一括チェック（ループ）💡
+### 全ページの一括チェック（ループ）<span class="badge badge-idea">案（未検証）</span>
 
 公式ドキュメントには、**シェルのループで一括処理する例は見つかりませんでした**。考え方は、上の「大規模な作業」と同じです。
 次は PowerShell での案です。

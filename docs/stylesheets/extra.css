@@ -1,0 +1,110 @@
+/* Claude Code 徹底活用: 見た目の調整 */
+
+:root {
+  --cc-accent: #d97757;       /* Claude 風のオレンジ */
+  --cc-accent-soft: #fbece5;
+}
+
+[data-md-color-scheme="slate"] {
+  --cc-accent-soft: #3a2b26;
+}
+
+/* 配色: ヘッダーとリンクを揃える */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--cc-accent);
+  --md-primary-fg-color--light: #e59a80;
+  --md-primary-fg-color--dark: #b95f40;
+  --md-accent-fg-color: #c4552f;
+}
+
+/* 日本語を読みやすく: 行間と文字サイズ、フォント */
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.85;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo",
+    "Noto Sans JP", var(--md-text-font-family), sans-serif;
+}
+.md-typeset code, .md-typeset pre { line-height: 1.6; }
+
+/* 見出し: 左のアクセント線 */
+.md-typeset h1 { font-weight: 700; letter-spacing: 0.01em; }
+.md-typeset h2 {
+  font-weight: 700;
+  margin-top: 2.2em;
+  padding: 0.1em 0 0.1em 0.6em;
+  border-left: 4px solid var(--cc-accent);
+}
+.md-typeset h3 { font-weight: 700; }
+
+/* 表: 見出し行の色付け、縞模様、余白 */
+.md-typeset table:not([class]) {
+  font-size: 0.74rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: none;
+}
+.md-typeset table:not([class]) th {
+  background: var(--cc-accent-soft);
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0.7em 1em;
+  border-bottom: 2px solid var(--cc-accent);
+}
+.md-typeset table:not([class]) td {
+  padding: 0.65em 1em;
+  vertical-align: top;
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent);
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background: var(--cc-accent-soft);
+}
+
+/* バッジ（✅ / 🔎 などの印の代わり） */
+.badge {
+  display: inline-block;
+  padding: 0.05em 0.65em;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.7;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.badge-ok   { background: #e3f4e6; color: #1b6b30; border-color: #b7e1c0; }
+.badge-todo { background: #fff3d6; color: #8a5a00; border-color: #f0d79a; }
+.badge-note { background: #e6eefc; color: #1f4f9c; border-color: #bfd0f2; }
+.badge-idea { background: #f1e6fa; color: #6b2fa0; border-color: #d9c2ee; }
+[data-md-color-scheme="slate"] .badge-ok   { background: #17351f; color: #8fd9a3; border-color: #25502f; }
+[data-md-color-scheme="slate"] .badge-todo { background: #3a2e0f; color: #f2cb75; border-color: #5a4616; }
+[data-md-color-scheme="slate"] .badge-note { background: #172a4a; color: #9dbdf2; border-color: #26416f; }
+[data-md-color-scheme="slate"] .badge-idea { background: #2c1a3d; color: #cfa8f0; border-color: #46285f; }
+
+/* トップのカード */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > ol > li {
+  border-radius: 10px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ol > li:hover {
+  border-color: var(--cc-accent);
+  box-shadow: 0 4px 16px rgba(217, 119, 87, 0.18);
+  transform: translateY(-2px);
+}
+.md-typeset .grid.cards .twemoji,
+.md-typeset .grid.cards .lg svg { color: var(--cc-accent); fill: var(--cc-accent); }
+.md-typeset .grid.cards hr { margin: 0.6em 0; }
+
+/* 注意書き（admonition）の角を丸く */
+.md-typeset .admonition, .md-typeset details { border-radius: 6px; }
+
+/* スマホ: 表を横にスクロール */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset__table { display: block; }
+}

@@ -18,12 +18,49 @@ flowchart LR
     D --> E["5. チームで使う"]
 ```
 
-| 目的 | 読むところ |
-|---|---|
-| まず使ってみたい | 1. 始める → 2. モデルを選ぶ |
-| 日々の使い方を上達させたい | 3. 使いこなす |
-| 定期的な作業や CI に組み込みたい | 4. 自動化する |
-| チームで同じ品質で使いたい | 5. チームで使う（先に「課題と対策」） |
+<div class="grid cards" markdown>
+
+-   :material-microsoft-visual-studio-code:{ .lg .middle } **1. 始める**
+
+    ---
+
+    まず使ってみたい。インストール、サインイン、基本操作、つまずいたときの対処。
+
+    [:octicons-arrow-right-24: VS Code 連携](vscode/index.md)
+
+-   :material-brain:{ .lg .middle } **2. モデルを選ぶ**
+
+    ---
+
+    どのモデルをどう使い分けるか。料金（ドルと円）、プラン、切り替え方。
+
+    [:octicons-arrow-right-24: 現行モデル](models/index.md)
+
+-   :material-lightbulb-on-outline:{ .lg .middle } **3. 使いこなす**
+
+    ---
+
+    日々の使い方を上達させたい。開発者本人や Anthropic、各社の実践的なコツ。
+
+    [:octicons-arrow-right-24: 活用のコツ](tips/index.md)
+
+-   :material-robot-outline:{ .lg .middle } **4. 自動化する**
+
+    ---
+
+    定期的な作業や CI に組み込みたい。`claude -p`、スケジュール、コスト管理。
+
+    [:octicons-arrow-right-24: 自動化の全体像](automation/index.md)
+
+-   :material-account-group-outline:{ .lg .middle } **5. チームで使う**
+
+    ---
+
+    チームで同じ品質で使いたい。CLAUDE.md、Skills、Hooks、完成版定義。まず「課題と対策」から。
+
+    [:octicons-arrow-right-24: 課題と対策](team/challenges.md)
+
+</div>
 
 ## 内容
 
