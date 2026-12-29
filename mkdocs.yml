@@ -33,7 +33,11 @@ plugins:
 markdown_extensions:
   - admonition
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
   - tables
@@ -62,6 +66,7 @@ nav:
       - このリポジトリ向けのレシピ: automation/recipes.md
   - チーム活用:
       - 全体像: team/index.md
+      - 課題と対策: team/challenges.md
       - CLAUDE.md と設定: team/claude-md.md
       - Skills とサブエージェント: team/skills.md
       - Hooks: team/hooks.md

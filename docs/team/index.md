@@ -21,6 +21,34 @@ Claude Code を1人で使うだけでなく、**チーム全員が同じ土台�
 | **プラグイン** | `.claude-plugin/` | 上記をまとめて配布する | [MCP とプラグイン](mcp-plugins.md) |
 | **GitHub Actions** | `.github/workflows/` | PR や Issue 上で Claude を動かす | [GitHub Actions](github-actions.md)、[自動化](../automation/index.md) |
 
+## 仕組みの全体図
+
+チーム全員が、**同じ共通の土台**を通して Claude Code を使い、成果物が**自動チェックと人のレビュー**を経てマージされる流れです。
+
+```mermaid
+flowchart TB
+    subgraph BASE["共通の土台（リポジトリで共有）"]
+        direction LR
+        CM["CLAUDE.md<br>規約・手順"]
+        ST["settings.json<br>権限"]
+        SK["Skills<br>手順書"]
+        AG["サブエージェント<br>役割を限定"]
+        HK["Hooks<br>強制ルール"]
+        MC[".mcp.json<br>外部ツール"]
+    end
+
+    A["Aさん"] --> CC["Claude Code"]
+    B["Bさん"] --> CC
+    BASE --> CC
+
+    CC --> PR["Pull Request"]
+    PR --> CI["自動チェック<br>GitHub Actions<br>ビルド・自動レビュー"]
+    CI --> HR["人によるレビュー<br>設計・仕様・リスク"]
+    HR --> MAIN["main にマージ"]
+```
+
+どの課題に、どの仕組みが効くのかは、[課題と対策](challenges.md)で整理しています。
+
 ## 「お願い」と「強制」を区別する
 
 チームで使うときに最も大事な考え方です。

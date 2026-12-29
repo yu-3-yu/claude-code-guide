@@ -49,7 +49,8 @@ VS Code の拡張機能で Claude Code を使うための、インストール�
 
 | ページ | 内容 |
 |---|---|
-| [全体像](team/index.md) | 仕組みの一覧、導入の順番 |
+| [全体像](team/index.md) | 仕組みの一覧、全体図、導入の順番 |
+| [課題と対策](team/challenges.md) | 品質のばらつき、レビュー負荷などの課題と、Skills などの対策 |
 | [CLAUDE.md と設定](team/claude-md.md) | 規約の共有、権限の設定 |
 | [Skills とサブエージェント](team/skills.md) | 手順書のコマンド化、役割を限定したエージェント |
 | [Hooks](team/hooks.md) | 例外のないルールの強制、自動確認 |
