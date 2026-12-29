@@ -40,6 +40,7 @@ VS Code の拡張機能で Claude Code を使うための、インストール�
 | [非対話実行](automation/headless.md) | `claude -p`、出力形式、権限、上限 |
 | [スケジュール実行](automation/scheduling.md) | `/loop`、クラウド、デスクトップ、GitHub Actions の cron |
 | [コストの管理](automation/cost.md) | 使用量の確認、上限の付け方 |
+| [claude -p の活用パターン集](automation/patterns.md) | パイプ、CI の検査役、構造化出力、セッション連携、一括処理の考え方 |
 | [このリポジトリ向けのレシピ](automation/recipes.md) | 整合性チェック、毎週の点検などの例 |
 
 ### 👥 チーム活用
@@ -66,6 +67,7 @@ VS Code の拡張機能で Claude Code を使うための、インストール�
 |---|---|
 | [Boris Cherny 氏の12のコツ](tips/index.md) | Claude Code の開発者の「今の使い方」。このサイトへの当てはめつき |
 | [Anthropic 公式の上級者向けのコツ](tips/anthropic-tips.md) | 並列作業、計画、Skills、Hooks、権限、定期実行など |
+| [Claude Code チームと各社の運用事例](tips/team-practices.md) | レビュー運用、大規模移行、Block、Pictet、Sapeet など |
 
 ## HTML 版のサンプル
 

@@ -50,4 +50,5 @@ Python と TypeScript から、Claude Code と同じ仕組み（組み込みツ�
 - [非対話実行（claude -p）](headless.md)
 - [スケジュール実行](scheduling.md)
 - [コストの管理](cost.md)
+- [claude -p の活用パターン集](patterns.md)
 - [このリポジトリ向けのレシピ](recipes.md)

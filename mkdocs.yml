@@ -63,6 +63,7 @@ nav:
       - 非対話実行: automation/headless.md
       - スケジュール実行: automation/scheduling.md
       - コストの管理: automation/cost.md
+      - claude -p の活用パターン集: automation/patterns.md
       - このリポジトリ向けのレシピ: automation/recipes.md
   - チーム活用:
       - 全体像: team/index.md
@@ -76,3 +77,4 @@ nav:
   - 活用のコツ:
       - Boris Cherny 氏の12のコツ: tips/index.md
       - Anthropic 公式の上級者向けのコツ: tips/anthropic-tips.md
+      - Claude Code チームと各社の運用事例: tips/team-practices.md
