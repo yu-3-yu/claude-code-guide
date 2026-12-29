@@ -24,6 +24,21 @@ Claude Code で使えるモデルを、日本語でまとめたサンプルサ�
 - モデルの別名（エイリアス）と切り替え方
 - 使い分けの目安
 
+## チーム開発での活用（MkDocs 版のみ）
+
+MkDocs 版には、「Claude Code 徹底活用：チーム開発編」を追加しています。
+https://yu-3-yu.github.io/claude-code-models/mkdocs/team/
+
+- 全体像と導入の順番
+- CLAUDE.md と設定（共有する設定、権限）
+- Skills とサブエージェント（このリポジトリ向けの例つき）
+- Hooks（編集ブロック、ビルド確認、通知）
+- MCP とプラグイン
+- GitHub Actions（`@claude` 呼び出し、PR の自動レビュー）
+- 事例集（Stripe、楽天、T-Mobile、Ramp、Anthropic 社内）
+
+設定ファイルの例は、公式ドキュメントをもとに作った案で、実行して検証したものではありません。
+
 ## ファイル構成
 
 ```

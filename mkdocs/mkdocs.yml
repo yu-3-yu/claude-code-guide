@@ -47,3 +47,11 @@ nav:
   - プラン: plans.md
   - 別名と切り替え方: aliases.md
   - 使い分けとコスト: guide.md
+  - チーム活用:
+      - 全体像: team/index.md
+      - CLAUDE.md と設定: team/claude-md.md
+      - Skills とサブエージェント: team/skills.md
+      - Hooks: team/hooks.md
+      - MCP とプラグイン: team/mcp-plugins.md
+      - GitHub Actions: team/github-actions.md
+      - 事例集: team/cases.md
