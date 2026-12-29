@@ -47,14 +47,13 @@
 Claude Code のモデル情報を日本語でまとめる、GitHub Pages のサンプルサイト。
 
 ## 構成
-- `index.html`：シンプル表版
-- `design-card.html`：カード版
-- `mkdocs/docs/`：MkDocs 版（Markdown）
+- `docs/`：MkDocs のページ（Markdown）。`docs/models/` がモデル情報、`docs/team/` がチーム活用
+- `html-samples/`：モデル情報の HTML 版（シンプル版、カード版）
 - `main` に push すると GitHub Actions がビルドして公開する
 
 ## コマンド
-- ローカル確認：`mkdocs serve -f mkdocs/mkdocs.yml`
-- ビルド確認：`mkdocs build -f mkdocs/mkdocs.yml -d _check`
+- ローカル確認：`mkdocs serve`
+- ビルド確認：`mkdocs build -d _check`
 
 ## 守ること
 - モデル名、料金、プランの数値は、この3形式で必ず同じ内容にする。
@@ -79,7 +78,7 @@ MkDocs の Markdown を触るときだけ読み込ませたい決まりは、`.c
 ```markdown
 ---
 paths:
-  - "mkdocs/docs/**/*.md"
+  - "docs/**/*.md"
 ---
 
 # MkDocs ページの書き方

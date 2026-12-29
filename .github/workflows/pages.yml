@@ -27,11 +27,11 @@ jobs:
       - name: Install MkDocs
         run: pip install mkdocs-material
 
-      - name: Build MkDocs site into _site/mkdocs
-        run: mkdocs build -f mkdocs/mkdocs.yml -d "$GITHUB_WORKSPACE/_site/mkdocs"
+      - name: Build MkDocs site into _site
+        run: mkdocs build -f mkdocs.yml -d "$GITHUB_WORKSPACE/_site"
 
-      - name: Copy static HTML pages
-        run: cp index.html design-card.html _site/
+      - name: Copy HTML samples into _site/html-samples
+        run: cp -r html-samples _site/html-samples
 
       - uses: actions/configure-pages@v5
 

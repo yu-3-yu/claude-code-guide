@@ -1,3 +1,5 @@
 _site/
-mkdocs/site/
+site/
 _check/
+.claude/settings.local.json
+CLAUDE.local.md

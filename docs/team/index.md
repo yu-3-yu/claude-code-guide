@@ -1,4 +1,4 @@
-# Claude Code 徹底活用：チーム開発編
+# チーム活用：全体像
 
 Claude Code を1人で使うだけでなく、**チーム全員が同じ土台で使う**ための仕組みと実践例をまとめます。
 このセクションの例は、このサイトのリポジトリ（`claude-code-models`）を題材にしています。
@@ -54,11 +54,12 @@ Claude Code を1人で使うだけでなく、**チーム全員が同じ土台�
 
 ```text
 claude-code-models/
-├─ index.html              シンプル表版
-├─ design-card.html        カード版
-├─ mkdocs/
-│   ├─ mkdocs.yml
-│   └─ docs/               MkDocs 版（Markdown）
+├─ mkdocs.yml              MkDocs の設定
+├─ docs/                   MkDocs のページ（Markdown）
+│   ├─ index.md            ホーム
+│   ├─ models/             モデル情報
+│   └─ team/               チーム活用（このセクション）
+├─ html-samples/           モデル情報の HTML 版（シンプル版、カード版）
 ├─ .github/workflows/pages.yml
 └─ README.md
 ```

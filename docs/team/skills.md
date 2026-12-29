@@ -55,9 +55,9 @@ disable-model-invocation: true
 
 ## 2. 現在のサイトと比較する
 次の3形式で、同じ項目を探して比較する。
-- `index.html`
-- `design-card.html`
-- `mkdocs/docs/`（`index.md`、`plans.md`、`aliases.md`、`guide.md`）
+- `html-samples/index.html`
+- `html-samples/design-card.html`
+- `docs/models/`（`index.md`、`plans.md`、`aliases.md`、`guide.md`）
 
 ## 3. 更新する
 - 差があれば、3形式すべてを同じ内容に直す。
@@ -126,9 +126,9 @@ model: sonnet
 あなたは、このサイトの数値の整合性を点検する担当です。ファイルは編集しません。
 
 ## 点検する対象
-- `index.html`
-- `design-card.html`
-- `mkdocs/docs/` の各 Markdown
+- `html-samples/index.html`
+- `html-samples/design-card.html`
+- `docs/models/` の各 Markdown
 
 ## 手順
 1. モデル名、API ID、入力・出力料金、プランの月額と上限を、各ファイルから抜き出す。

@@ -1,6 +1,7 @@
-# Claude Code モデル早見表
+# Claude Code 徹底活用
 
-Claude Code で使えるモデルを、日本語でまとめたサンプルサイトです。GitHub Pages で公開しています。
+モデルの選び方から、チーム開発での使いこなしまで。Claude Code を日本語で整理した、非公式のガイドです。
+GitHub Pages で公開しています。
 
 > **2026年12月時点**の情報です。自動更新はしていません。最新の内容は公式ドキュメントで確認してください。
 > 円換算は 1ドル = 150円 の概算です。非公式のサンプルです。
@@ -9,26 +10,22 @@ Claude Code で使えるモデルを、日本語でまとめたサンプルサ�
 
 | 種類 | URL |
 |---|---|
-| シンプル表版 | https://yu-3-yu.github.io/claude-code-models/ |
-| カード版 | https://yu-3-yu.github.io/claude-code-models/design-card.html |
-| MkDocs 版 | https://yu-3-yu.github.io/claude-code-models/mkdocs/ |
-
-3つとも内容は同じで、見た目と作り方だけが違います。
+| トップ（MkDocs） | https://yu-3-yu.github.io/claude-code-models/ |
+| モデル | https://yu-3-yu.github.io/claude-code-models/models/ |
+| チーム活用 | https://yu-3-yu.github.io/claude-code-models/team/ |
+| HTML 版（シンプル） | https://yu-3-yu.github.io/claude-code-models/html-samples/index.html |
+| HTML 版（カード） | https://yu-3-yu.github.io/claude-code-models/html-samples/design-card.html |
 
 ## 載せている内容
 
+### モデル
 - 現行モデル一覧（Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5）と料金（ドルと円）
 - 用語の説明（学習データの時点、トークン、入力と出力）
-- 1回の作業にかかるコストの例
 - Pro / Max / Ultra プランでの使い方
 - モデルの別名（エイリアス）と切り替え方
-- 使い分けの目安
+- 使い分けの目安、1回の作業にかかるコストの例
 
-## チーム開発での活用（MkDocs 版のみ）
-
-MkDocs 版には、「Claude Code 徹底活用：チーム開発編」を追加しています。
-https://yu-3-yu.github.io/claude-code-models/mkdocs/team/
-
+### チーム活用
 - 全体像と導入の順番
 - CLAUDE.md と設定（共有する設定、権限）
 - Skills とサブエージェント（このリポジトリ向けの例つき）
@@ -43,11 +40,14 @@ https://yu-3-yu.github.io/claude-code-models/mkdocs/team/
 
 ```
 claude-code-models/
-├─ index.html                 シンプル表版
-├─ design-card.html           カード版（アイコン、バッジ、棒グラフ、ダークモード対応）
-├─ mkdocs/
-│   ├─ mkdocs.yml             MkDocs の設定（Material for MkDocs）
-│   └─ docs/                  MkDocs 版のページ（Markdown）
+├─ mkdocs.yml                 MkDocs の設定（Material for MkDocs）
+├─ docs/                      MkDocs のページ（Markdown）
+│   ├─ index.md               トップ
+│   ├─ models/                モデル情報
+│   └─ team/                  チーム活用
+├─ html-samples/              モデル情報の HTML 版（デザインを試すためのサンプル）
+│   ├─ index.html             シンプル表版
+│   └─ design-card.html       カード版（アイコン、バッジ、棒グラフ、ダークモード対応）
 └─ .github/workflows/
     └─ pages.yml              GitHub Actions による公開設定
 ```
@@ -56,20 +56,19 @@ claude-code-models/
 
 `main` ブランチに push すると、GitHub Actions が次の処理をして GitHub Pages に公開します。
 
-1. `mkdocs/` を MkDocs でビルドし、`_site/mkdocs/` に出力する
-2. `index.html` と `design-card.html` を `_site/` にコピーする
+1. `mkdocs.yml` と `docs/` を MkDocs でビルドし、`_site/` に出力する
+2. `html-samples/` を `_site/html-samples/` にコピーする
 3. `_site/` を Pages にデプロイする
 
 Pages の設定（Settings → Pages → Source）は **GitHub Actions** にしてください。
 
 ## ローカルで確認する
 
-- HTML 版: `index.html` や `design-card.html` をブラウザで開きます。
+- HTML 版: `html-samples/index.html` や `html-samples/design-card.html` をブラウザで開きます。
 - MkDocs 版（Python が必要）:
 
   ```powershell
   pip install mkdocs-material
-  cd mkdocs
   mkdocs serve
   ```
 
@@ -77,7 +76,8 @@ Pages の設定（Settings → Pages → Source）は **GitHub Actions** にし�
 
 ## 情報源
 
-- [Claude Code ドキュメント: Model configuration](https://code.claude.com/docs/en/model-config)
+- [Claude Code ドキュメント](https://code.claude.com/docs/en/overview)
 - [Claude API ドキュメント: Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 - [Claude 料金ページ](https://claude.com/pricing)
 - [ヘルプ: Pro / Max プランでの Claude Code の利用](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)
+- チーム活用の各ページの末尾に、個別の出典を載せています。

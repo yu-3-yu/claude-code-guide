@@ -4,7 +4,7 @@
     サンプルのため自動更新はしていません。最新の内容は必ず公式ドキュメントで確認してください。
     円換算は **1ドル = 150円** で計算した概算です（実際の為替や税は含みません）。
 
-<a href="../index.html">シンプルな表形式版</a> ／ <a href="../design-card.html">カード版</a> もあります。
+<a href="../html-samples/index.html">シンプルな表形式版</a> ／ <a href="../html-samples/design-card.html">カード版</a> もあります。
 
 ## 現行モデル一覧
 

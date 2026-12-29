@@ -1,5 +1,5 @@
-site_name: Claude Code モデル早見表
-site_description: Claude Code で使えるモデルの早見表（2026年12月時点）
+site_name: Claude Code 徹底活用
+site_description: モデル選びからチーム開発まで、Claude Code を使いこなすための日本語ガイド（2026年12月時点）
 docs_dir: docs
 
 theme:
@@ -43,10 +43,12 @@ markdown_extensions:
       permalink: true
 
 nav:
-  - 現行モデル: index.md
-  - プラン: plans.md
-  - 別名と切り替え方: aliases.md
-  - 使い分けとコスト: guide.md
+  - ホーム: index.md
+  - モデル:
+      - 現行モデル: models/index.md
+      - プラン: models/plans.md
+      - 別名と切り替え方: models/aliases.md
+      - 使い分けとコスト: models/guide.md
   - チーム活用:
       - 全体像: team/index.md
       - CLAUDE.md と設定: team/claude-md.md

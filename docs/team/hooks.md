@@ -120,7 +120,7 @@ MkDocs のビルドが通らない状態で「終わりました」とならな�
         "hooks": [
           {
             "type": "command",
-            "command": "mkdocs build -f mkdocs/mkdocs.yml -d _check 1>&2 || exit 2"
+            "command": "mkdocs build -d _check 1>&2 || exit 2"
           }
         ]
       }
