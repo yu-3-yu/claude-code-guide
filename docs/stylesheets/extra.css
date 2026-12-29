@@ -12,9 +12,9 @@
 /* 配色: ヘッダーとリンクを揃える */
 [data-md-color-scheme="default"],
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: var(--cc-accent);
-  --md-primary-fg-color--light: #e59a80;
-  --md-primary-fg-color--dark: #b95f40;
+  --md-primary-fg-color: #c2603f;
+  --md-primary-fg-color--light: #d97757;
+  --md-primary-fg-color--dark: #a64d30;
   --md-accent-fg-color: #c4552f;
 }
 
@@ -28,7 +28,7 @@
 .md-typeset code, .md-typeset pre { line-height: 1.6; }
 
 /* 見出し: 左のアクセント線 */
-.md-typeset h1 { font-weight: 700; letter-spacing: 0.01em; }
+.md-typeset h1 { font-weight: 700; letter-spacing: 0.01em; color: var(--md-default-fg-color); }
 .md-typeset h2 {
   font-weight: 700;
   margin-top: 2.2em;
