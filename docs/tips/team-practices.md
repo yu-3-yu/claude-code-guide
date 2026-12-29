@@ -81,7 +81,7 @@ Claude Code のチーム自身や、導入した企業の運用事例を、**「
 出典: [How Block orchestrates Claude Fable across thousands of pull requests](https://claude.com/resources/articles/how-block-orchestrates-claude-fable-across-thousands-of-pull-requests)（2026年10月8日）
 
 - 大きなモデルが、全社的な移行を指揮し、**Opus や Sonnet などの小さなモデルを、最大数十個**動かして編集とテストをさせる。人のエンジニアが、方向を決める。
-- 1回の移行が、**数百〜数千の PR**にまたがることがある（1回で、1,000件の PR がマージされた例）。
+- 1回の移行が、**数百〜数千の PR**にまたがることがある（記事は、「1,000件ほどの PR をマージすることもある」と例示している）。
 - **安全策**：main へのマージと本番へのデプロイは人が行う。デプロイには、人の承認が2つ必要。エージェントの変更にもセキュリティチェックを走らせる。ツールの層に、安い（モデルを使わない）チェックを置く。
 - 毎日または毎週、**技術的負債を見つけるエージェントのパス**を回している。
 

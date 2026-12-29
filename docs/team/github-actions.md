@@ -12,6 +12,7 @@ GitHub Actions に Claude Code を組み込むと、**PR や Issue の上で Cla
     1. Claude の GitHub App をインストールする。
     2. シークレット `ANTHROPIC_API_KEY`、または `CLAUDE_CODE_OAUTH_TOKEN`（`claude setup-token` で作成）を登録する。
     3. ワークフローのファイルを `.github/workflows/` に置く（公式の `examples/claude.yml` が雛形）。
+- ワークフローでは、API キーなら `anthropic_api_key`、OAuth トークンなら `claude_code_oauth_token` にシークレットを渡します。
 
 !!! warning "シークレットの扱い"
     API キーは、**ワークフローのファイルに直接書かず**、必ずリポジトリのシークレットに登録します。
@@ -56,7 +57,9 @@ jobs:
       id-token: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -84,22 +87,38 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: write
+      pull-requests: read
+      issues: read
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
           plugins: "code-review@claude-plugins-official"
-          prompt: "/code-review:code-review --comment"
+          prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
 ```
 
-公式ドキュメントの PR レビュー例では、`plugins: "code-review@claude-plugins-official"` と、
-`/code-review:code-review` を使うプロンプトが紹介されています。
+公式ドキュメントの PR レビュー例と同じ形です。`plugin_marketplaces` と `plugins` でプラグインを入れ、`/プラグイン名:スキル名` を `prompt` に渡します。
+
+- `--comment` を付けると、レビューが PR のコメントとして投稿されます。
+- `claude_args` の `--allowedTools` は、インラインコメントを投稿する仕組みを使うために必要です（公式の説明）。
+- ドラフトや閉じた PR、すでに Claude のコメントがある PR は、レビューされません。
+- public リポジトリでは、fork からの PR にシークレットが渡されないため、同じリポジトリのブランチからの PR だけがレビューされます。
 
 !!! note "権限の考え方"
-    レビューだけなら、`contents: read` と `pull-requests: write` に絞ります。
+    レビューだけなら、公式の例のように、読み取り中心の権限に絞ります（コメントは GitHub App の権限で投稿されます）。
+    `id-token: write` は、GitHub App での認証に必要です。
     例1のように `contents: write` を渡すのは、Claude にコードの修正まで任せるときだけにします。
+
+!!! info "ワークフローを書かずに使うレビュー機能もあります"
+    Team / Enterprise プランでは、公式の **Code Review** 機能（[出典](https://code.claude.com/docs/en/code-review)）で、ワークフローのファイルなしに PR を自動レビューできます。
+    レビュー結果は、インラインコメントと `Claude Code Review` というチェックとして付きますが、これだけでは PR を承認も拒否もしません。
+    上のワークフローは、プロンプトやトリガーを自分で決めたいとき、または他のプランで使うときの方法です。
 
 ## 運用のポイント
 

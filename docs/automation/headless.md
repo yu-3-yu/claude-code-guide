@@ -78,7 +78,8 @@ claude -p "docs/ の誤字を探して" --allowedTools "Read,Grep,Glob" --disall
 
 - `-p` では、確認が必要な操作は、**既定では拒否**されます（v2.1.302 以降、モードが指定されないとき）。
 - `--permission-prompts none`：確認が必要な操作を**すべて拒否**します。誰も答えられない無人の実行向けで、その1回だけ有効です。
-- `--permission-mode` で、`default`、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`、`manual` から開始モードを選べます。
+- `--permission-mode` で、`default`、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`、`manual`（`default` の別名）から開始モードを選べます。
+- `--permission-prompts` は、v2.1.259 以降で使えます。
 
 ```powershell
 # 公式の例：自動モードで、確認が必要な操作は拒否する
@@ -100,7 +101,7 @@ claude -p "依存関係を更新してテストを実行して" --permission-mod
 claude -p "docs/ の表記ゆれを探して" --max-turns 10 --max-budget-usd 1
 ```
 
-- `--max-budget-usd` は、サブエージェントの費用も数えます。ただし、**上限を超えることがあります**（公式の記載）。
+- `--max-budget-usd` は、サブエージェントの費用も数えます。ただし、**上限を超えることがあります**（公式の記載）。`--continue` や `--resume` で続けた場合、前の実行分の合計は上限に数えません。
 
 ## 会話を続ける
 
@@ -129,8 +130,8 @@ claude -p "続きをお願い" --resume <session_id>
 | `--model` | `sonnet`、`opus`、`haiku`、`fable` などの別名か、フルネーム |
 | `--append-system-prompt` | 既定のシステムプロンプトの末尾に、文章を足す |
 | `--json-schema` | 指定した JSON スキーマに沿った出力を得る（結果は `structured_output`） |
-| `--fallback-model` | 失敗時に切り替えるモデルを指定する |
-| `--effort` | 努力レベル（`low`〜`max`） |
+| `--fallback-model` | モデルが過負荷や利用不可のときに切り替える先を指定する（カンマ区切りで複数指定でき、順に試す） |
+| `--effort` | 努力レベル（`low`、`medium`、`high`、`xhigh`、`max`、`ultracode`。使えるレベルはモデルによる） |
 
 ## 注意点
 

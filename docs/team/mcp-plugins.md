@@ -13,13 +13,12 @@ MCP（Model Context Protocol）は、Claude Code を外部のサービスやツ�
 | プロジェクト | プロジェクト直下の `.mcp.json` | リポジトリで共有（バージョン管理向け） |
 | ユーザー | `~/.claude.json` | 自分の全プロジェクト |
 
-!!! note "確認の範囲"
-    MCP のページは長く、上の表の一部は、取得時に要約された内容にもとづきます。導入前に公式ページで確認してください。
-
+- 同じ名前のサーバーが複数のスコープにあるときは、ローカル、プロジェクト、ユーザーの順に優先されます（設定は統合されず、優先された側の定義が丸ごと使われます）。
 - 接続方式は、HTTP が推奨で、SSE は非推奨です。ローカルのプロセスを動かす stdio もあります。
-- 対話セッションでは、`.mcp.json` のサーバーを使う前に**承認を求められます**。
+- 対話セッションでは、`.mcp.json` のサーバーを使う前に**承認を求められます**。選んだ承認は `claude mcp reset-project-choices` でリセットできます。
 - `claude -p`（非対話の実行）では、プロジェクトスコープのサーバーが確認なしで読み込まれる場合があります。
-  不要なら `disabledMcpjsonServers` や `--strict-mcp-config` で止めます（公式の記載にもとづく）。
+  不要なら `disabledMcpjsonServers`、`--setting-sources`、`--strict-mcp-config` で止めます。
+- リポジトリにコミットした `enableAllProjectMcpServers` などの自動承認は、信頼していないフォルダでは無視されます。
 - 設定内では、`${VAR}` や `${VAR:-default}` で環境変数を展開できます。**トークンは書き込まず、環境変数で渡します。**
 
 ### 追加コマンドの例（公式の例）
@@ -50,7 +49,7 @@ claude mcp add --transport http shared-server --scope project https://example.co
 
 ### 事例にみる MCP の使いどころ
 
-[事例集](cases.md)の Ramp では、**Datadog と Sentry を MCP で Claude Code につなぎ**、障害調査に使っています。
+[事例集](cases.md)の Ramp では、**Datadog と Sentry を MCP で Claude Code につなぐ**取り組みを進めています（公式事例の記載）。
 エラー情報を人が貼り付けなくても、Claude が直接取りに行けるようになる使い方です。
 
 !!! info "このサイトのリポジトリでは"
@@ -86,6 +85,8 @@ my-plugin/
 - 有効なプラグインは、Skills とエージェントの名前を毎回の文脈に追加します。入れすぎないようにします。
 - 管理設定で、マーケットプレイスの許可・禁止や、プラグインの強制インストールもできます。
 - 試作中は、`--plugin-dir` で、マーケットプレイスなしに読み込めます。
+- 公式のマーケットプレイス（`claude-plugins-official`）は、対話セッションの初回起動時に自動で追加されます（管理ポリシーで禁止していない場合）。
+- 入れたプラグインを消さずに止めるには、`/plugin` または `claude plugin disable` を使います。
 
 ### いつプラグインにするか
 

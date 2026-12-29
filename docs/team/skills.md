@@ -16,6 +16,8 @@
 
 - 以前の `.claude/commands/*.md` も動作し、`/名前` に対応します。今は Skills に統合されています。
 - `description` は、Claude が読み込むかどうかを判断するために使うので、書くことが推奨されています。
+- frontmatter はすべて任意です。主な項目は、`name`、`description`、`disable-model-invocation`、`user-invocable`（`false` で `/` メニューから隠す）、`allowed-tools`、`model`、`context: fork`（サブエージェントで実行）、`paths` などです。
+- 同じ名前が複数あるときは、組織、個人、プロジェクトの順に優先されます。プラグインのスキルは名前空間が付くので、衝突しません。
 - `disable-model-invocation: true` を付けると、人が `/名前` で呼んだときだけ動きます。リリースのように副作用がある作業向けです。
 - `` !`コマンド` `` と書くと、Skill が Claude に渡る前にコマンドが実行され、結果が埋め込まれます。
 
@@ -108,7 +110,9 @@ description: 未コミットの変更を、数値の整合性と出典の観点�
 
 - 置き場所は `.claude/agents/`（プロジェクト、共有）、`~/.claude/agents/`（個人）、プラグインの `agents/` です。
 - Markdown ＋ YAML の形式で、必須項目は `name` と `description` です。本文が、そのエージェントへの指示（システムプロンプト）になります。
-- `tools` で使えるツールを絞れます。`model` でモデル（`sonnet`、`opus`、`haiku` など）も指定できます。
+- 優先順位は、管理設定、`--agents` フラグ、プロジェクト、個人、プラグインの順です。同じ名前なら、優先度の高い定義が使われます。
+- `tools` で使えるツールを絞れます（`disallowedTools` で除外も可能）。`model` でモデル（`sonnet`、`opus`、`haiku`、`inherit` など）も指定できます。
+- ほかの任意項目に、`permissionMode`、`maxTurns`、`skills`、`mcpServers`、`hooks`、`memory`、`isolation` などがあります。
 - 公式の利用例に、テストログのような**大量の出力を本体の会話から切り離す**、**読み取り専用のレビュー担当**を作る、があります。
 
 ### 例：数値の整合性チェック担当

@@ -48,24 +48,28 @@ markdown_extensions:
 
 nav:
   - ホーム: index.md
-  - モデル:
-      - 現行モデル: models/index.md
-      - プラン: models/plans.md
-      - 別名と切り替え方: models/aliases.md
-      - 使い分けとコスト: models/guide.md
-  - VS Code 連携:
+  - 1. 始める（VS Code）:
       - はじめかた: vscode/index.md
       - 基本操作: vscode/usage.md
       - フォルダとセッション: vscode/sessions.md
       - トラブルシューティング: vscode/troubleshooting.md
-  - 自動化:
+  - 2. モデルを選ぶ:
+      - 現行モデル: models/index.md
+      - プラン: models/plans.md
+      - 別名と切り替え方: models/aliases.md
+      - 使い分けとコスト: models/guide.md
+  - 3. 使いこなす（コツ）:
+      - Boris Cherny 氏の12のコツ: tips/index.md
+      - Anthropic 公式の上級者向けのコツ: tips/anthropic-tips.md
+      - Claude Code チームと各社の運用事例: tips/team-practices.md
+  - 4. 自動化する:
       - 全体像: automation/index.md
       - 非対話実行: automation/headless.md
       - スケジュール実行: automation/scheduling.md
       - コストの管理: automation/cost.md
       - claude -p の活用パターン集: automation/patterns.md
       - このリポジトリ向けのレシピ: automation/recipes.md
-  - チーム活用:
+  - 5. チームで使う:
       - 全体像: team/index.md
       - 課題と対策: team/challenges.md
       - CLAUDE.md と設定: team/claude-md.md
@@ -75,7 +79,3 @@ nav:
       - GitHub Actions: team/github-actions.md
       - 完成版定義（スクリプト開発）: team/script-dev.md
       - 事例集: team/cases.md
-  - 活用のコツ:
-      - Boris Cherny 氏の12のコツ: tips/index.md
-      - Anthropic 公式の上級者向けのコツ: tips/anthropic-tips.md
-      - Claude Code チームと各社の運用事例: tips/team-practices.md

@@ -248,9 +248,10 @@ model: sonnet
 | 3. GitHub 側での強制 | 確実に防ぐ | GitHub Actions のレビューを、ブランチ保護の**必須チェック**にする | 「サブエージェントを使ったか」ではなく「レビューが行われたか」の確認になる |
 
 !!! warning "未検証の設計案です"
-    ここで紹介する Hooks の設計は、公式ドキュメントのイベント一覧をもとにした案です。実行して検証していません。
-    `SubagentStop` というイベントがあることは確認しましたが、**どのサブエージェントが終了したかを示すフィールド名は確認していません。**
-    導入前に、公式の hooks リファレンスで確かめてください。
+    ここで紹介する Hooks の設計は、公式ドキュメントをもとにした案です。実行して検証していません。
+    公式の [Hooks リファレンス](https://code.claude.com/docs/en/hooks)によると、`SubagentStop` の入力には、終了したサブエージェントの名前を示す **`agent_type`**（例：`pr-reviewer`）と、個体を示す `agent_id` が含まれます。
+    フック設定の `matcher` にも、エージェント名を指定して絞り込めます。`last_assistant_message`（最後の返答）や `agent_transcript_path` も受け取れます。
+    動作は、導入前に手元で確かめてください。
 
 #### 層1・2：コミットを目印にする設計
 
@@ -266,7 +267,7 @@ flowchart LR
     C -- いいえ --> NG["exit 2 でブロック<br>先にレビューするよう伝える"]
 ```
 
-- 記録のフックは、`pr-reviewer` の完了時に、`git rev-parse HEAD` の値を目印ファイル（例：`.claude/state/review-passed`。`.gitignore` に入れる）へ書きます。
+- 記録のフックは、`SubagentStop` の `matcher` を `pr-reviewer` にして（または入力の `agent_type` を確かめて）、完了時に `git rev-parse HEAD` の値を目印ファイル（例：`.claude/state/review-passed`。`.gitignore` に入れる）へ書きます。
 - 確認のフックは、`Bash` の実行前にコマンドが `gh pr create` を含むかを調べ、目印のコミットが現在の HEAD と違えば、`exit 2` で止めます。
 - コミットで比べるので、**レビュー後に変更を足したら、もう一度レビューが必要**になります。
 

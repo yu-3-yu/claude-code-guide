@@ -28,7 +28,7 @@ Anthropic のサポート記事「Claude Code power user tips」は、**Claude C
 |---|---|---|
 | 計画モード | `Shift+Tab` で計画モードにし、計画ができたら編集を自動承認に切り替える。別の Claude に、スタッフエンジニアの立場でレビューさせる | ✅ |
 | 途中で計画し直す | 方向がずれたら、押し通さず、計画からやり直す | 🔎 |
-| 努力レベル | `/effort` で `low`、`medium`、`high`、`xhigh`、`max`、`auto`。複雑なコーディングは `xhigh`、難しいデバッグは `max` | ✅ レベルは公式に記載 |
+| 努力レベル | `/effort` で `low`、`medium`、`high`、`xhigh`、`max`、`auto`。複雑なコーディングは `xhigh`、難しいデバッグは `max` | ✅ レベルは公式に記載。公式の best-practices は、既定の `medium` で足りることが多く、`max` は任せきりにする難問向けで、通常の作業では考えすぎるとしている |
 | セッションに名前を付ける | `claude --name "auth-refactor"` | 🔎 |
 
 ## プロンプトの工夫
@@ -75,7 +75,7 @@ Anthropic のサポート記事「Claude Code power user tips」は、**Claude C
 | コツ | 内容 | 確認 |
 |---|---|---|
 | `/permissions` | 設定は `.claude/settings.json` に入れて共有する。ワイルドカード例：`Bash(bun run *)`、`Edit(/docs/**)` | ✅ |
-| 自動モード | 分類器が各操作を判定する。`Shift+Tab` でモードを切り替える | ✅ |
+| 自動モード | 分類器が各操作を判定する。`Shift+Tab` でモードを切り替える | ✅ 公式では、新しい端末と VS Code のセッションは自動モードで始まる |
 | `/sandbox` | ファイルとネットワークを隔離する | ✅ メニューに記載 |
 | 長い作業 | 背景のエージェントで検証する。`Stop` フックで続けさせる。サンドボックス内では `--permission-mode=dontAsk` や `--dangerously-skip-permissions` も | ✅ モードは公式に記載 |
 
@@ -108,13 +108,27 @@ Anthropic のサポート記事「Claude Code power user tips」は、**Claude C
 - `settings.json` は **git にコミットして共有**し、`"env"` 項目で環境変数も設定する。
 - 複数のリポジトリ：`--add-dir`、`/add-dir`、`"additionalDirectories"`（✅ `--add-dir` は公式に記載）
 - 会話の分岐：`/branch`、または `claude --resume <session-id> --fork-session`
-- スクリプト用：`--bare`（起動が約10倍速い）。例：`claude -p --output-format=stream-json --verbose --bare`（✅ `--bare` は公式に記載）
+- スクリプト用：`--bare`（起動が約10倍速い）。例：`claude -p --output-format=stream-json --verbose --bare`（✅ `--bare` は公式に記載）。記事によれば、将来は `claude -p` の既定になる予定です。`--bare` はフック、Skills、MCP、CLAUDE.md を読み込まず、claude.ai のログインも使わないので、API キーなどを自分で渡します
+
+## 公式の best-practices で補うこと
+
+公式の [Best practices](https://code.claude.com/docs/en/best-practices) にあり、上の記事に少ない、または載っていない要点です（2026年12月に確認）。
+
+| コツ | 内容 |
+|---|---|
+| 途中で止める | `Esc` で今のターンを止める。`/rewind`（または空の入力で `Esc` を2回）で、コードと会話を戻せる。同じ修正が2回失敗したら、3回目ではなく `/clear` して、プロンプトを書き直す。チェックポイントは、Bash だけが触れたファイルを戻さない |
+| 終わりの条件を渡す | プロンプトで頼む、`/goal`（別のモデルが毎ターン条件を確認する）、`Stop` フック（終了コード 2 で作業に戻す。連続8回で上限）、`/code-review`。「テストが通った」だけでなく、実行したコマンドと出力を求める |
+| 作業ツリーの準備 | 作業ツリーには `.env` など gitignore のファイルがない。リポジトリ直下の `.worktreeinclude` に書くと、コピーされる。依存関係の入れ方は CLAUDE.md に書く |
+| 放置して走らせる前の5問 | 「終わり」が分かるか、自分で確認できるか、触ってよい範囲、止める条件（`--max-turns`、`--max-budget-usd`）、結果の行き先と承認者 |
+| 守らせたい規則 | 例外がない規則は、CLAUDE.md ではなく、フックや deny ルールにする |
+| 権限の負担を減らす | 確認が多いときは、`/fewer-permission-prompts` で、読み取りだけの呼び出しを許可リストにする |
+| もう要らない古い助言 | 「コンテキストを厳しく管理する」「IMPORTANT や大文字で強調する」「`think hard` と書く」「CLAUDE.md にアーキテクチャを書く」などは、今のモデルでは不要または逆効果とされる。`/clear` と `ultrathink` は有効 |
 
 ## 記事の内容と公式ドキュメントの違い
 
 | 点 | 記事 | 公式ドキュメント |
 |---|---|---|
-| `/loop` の期限 | 最大3日 | 繰り返しの予定は作成から**30日**で期限切れ（v2.1.330 以降） |
+| `/loop` の期限 | 最大3日 | 繰り返しの予定は作成から**30日**で期限切れ（v2.1.330 以降。それより前のバージョンで作ったものは7日） |
 
 記事は「更新から1週間以上」とあるため、**古い記述が残っている可能性**があります。数値や期限は、公式ドキュメントを優先してください。
 

@@ -3,7 +3,7 @@
 Hooks は、Claude Code の動作の特定のタイミングで、**コマンドを自動実行**する仕組みです。
 CLAUDE.md の「お願い」と違い、確実に実行されます。
 
-出典: [Hooks guide](https://code.claude.com/docs/en/hooks-guide)
+出典: [Hooks guide](https://code.claude.com/docs/en/hooks-guide)、[Hooks リファレンス](https://code.claude.com/docs/en/hooks)
 
 ## 主なタイミング（イベント）
 
@@ -37,7 +37,10 @@ CLAUDE.md の「お願い」と違い、確実に実行されます。
 ```
 
 - `matcher` は、ツール名（`Edit|Write` のように `|` で複数指定）で絞ります。
-- 終了コード：**0** は何も判断しない（通常どおり）。**2** は操作をブロックし、標準エラー出力の内容が Claude へのフィードバックになります。それ以外の非0は、ブロックしません。
+- 終了コード：**0** は何も判断しない（通常どおり）。**2** は操作をブロックし、標準エラー出力の内容が Claude へのフィードバックになります。それ以外の非0は、ブロックしません。ブロックできるのは `PreToolUse`、`Stop`、`SubagentStop` など一部のイベントです。`PostToolUse`（ツールは実行済み）や `Notification` では、ブロックできません。
+- `SubagentStart` / `SubagentStop` では、`matcher` がエージェント名（`agent_type`）で絞り込みます。`Stop` や `UserPromptSubmit` では `matcher` は無視され、毎回動きます。
+- 入力の JSON には、共通の項目（`session_id`、`cwd`、`hook_event_name` など）に加えて、サブエージェント内では `agent_id` と `agent_type` が入ります。`SubagentStop` はさらに `last_assistant_message` などを受け取ります。
+- `Notification` の `matcher` は、通知の種類（`permission_prompt`、`idle_prompt` など）で絞れます。
 - 設定済みの Hooks は `/hooks` で確認できます。
 
 ## 公式の例
@@ -132,6 +135,7 @@ MkDocs のビルドが通らない状態で「終わりました」とならな�
 公式ベストプラクティスの例（`pnpm tsc --noEmit 1>&2 || exit 2`）と同じ形です。
 失敗すると、標準エラー出力が Claude に戻り、直してから終わろうとします。
 
+- 入力の `stop_hook_active` は、すでに Stop フックの結果で続行中のときに `true` になります。解決しない条件でブロックし続けないよう、スクリプトで確かめられます。
 - ブロックが続く場合の上限は公式で決まっており（連続8回で解除）、環境変数 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` で変えられます。
 - `_check` フォルダは、`.gitignore` に追加しておきます。
 

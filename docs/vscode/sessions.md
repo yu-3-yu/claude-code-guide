@@ -1,6 +1,6 @@
 # VS Code 連携：フォルダとセッション
 
-出典: [VS Code extension guide](https://code.claude.com/docs/en/vs-code-guide)、[VS Code settings](https://code.claude.com/docs/en/vs-code-settings)
+出典: [VS Code extension guide](https://code.claude.com/docs/en/vs-code-guide)、[VS Code settings](https://code.claude.com/docs/en/vs-code-settings)（2026年12月時点で確認）
 
 ## フォルダを開くと、会話が切り替わる理由
 
@@ -18,18 +18,18 @@ VS Code で別のフォルダを開くと、Claude Code の会話が切り替わ
 | やりたいこと | 方法 |
 |---|---|
 | 今の会話を残したまま、別のフォルダで作業する | `ファイル → 新しいウィンドウ` で、新しいウィンドウでフォルダを開く |
-| 過去の会話を探す | チャットパネル上部の**セッション履歴**ボタン、または Activity Bar の Claude アイコン |
+| 過去の会話を探す | チャットパネル上部の**セッション履歴**ボタン、または Activity Bar の Claude アイコン。見つからないときは、フィルターを外して下部の「**Archived sessions**」を開く |
 | 閉じてしまった会話を開き直す | `Ctrl+Shift+T` |
 | 並行して複数の作業をする | コマンドパレットの「**Claude Code: Open in New Tab**」または「**Open in New Window**」 |
 
 - タブの点が**青**のときは、Claude が許可を待っています。**オレンジ**のときは、隠れたタブで作業が終わっています。
-- claude.ai で始めたクラウドセッションは、「**Cloud**」タブに出ます。
+- claude.ai で始めたクラウドセッションは、「**Cloud**」タブに出ます（v2.1.333 より前は「Web」タブ）。履歴のコピーを取り込むだけで、変更は claude.ai に戻りません。
 
 ## セッションの保存期間
 
 | 項目 | 内容 |
 |---|---|
-| アーカイブ | 14日間動きがないと、アーカイブされる（設定名 `archiveInactiveSessions`、既定14） |
+| アーカイブ | 14日間動きがないと、アーカイブされる（設定名 `archiveInactiveSessions`、既定14。`1`、`2`、`7`、`14` から選び、`0` で無効）。開いている会話、未読、グループ内の会話は対象外 |
 | 削除 | 既定では30日で削除される（アーカイブ済みも含む） |
 
 大事な会話は、`/export` で書き出しておくと安心です。
