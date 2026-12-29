@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code モデル早見表（2026年12月時点）</title>
+<style>
+  body { font-family: "Meiryo", "Hiragino Sans", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px; color: #222; line-height: 1.7; }
+  h1 { border-bottom: 3px solid #d97757; padding-bottom: 8px; }
+  h2 { margin-top: 40px; border-left: 6px solid #d97757; padding-left: 10px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6ede8; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; }
+  .note { background: #fff8e6; border: 1px solid #f0d58c; padding: 10px 14px; border-radius: 4px; }
+  .explain { background: #eef5fb; border: 1px solid #b9d4ec; padding: 10px 14px; border-radius: 4px; }
+  .scroll { overflow-x: auto; }
+  .small { font-size: 0.85rem; color: #555; }
+  footer { margin-top: 48px; font-size: 0.85rem; color: #666; }
+</style>
+</head>
+<body>
+
+<h1>Claude Code モデル早見表</h1>
+<p class="note">
+  <strong>2026年12月時点</strong>の情報です。サンプルのため自動更新はしていません。
+  最新の内容は必ず公式ドキュメントで確認してください。<br>
+  円換算は <strong>1ドル = 150円</strong> で計算した概算です（実際の為替や税は含みません）。
+</p>
+
+<h2>1. 現行モデル一覧</h2>
+<div class="scroll">
+<table>
+  <tr>
+    <th>モデル</th><th>API ID</th><th>コンテキスト</th><th>最大出力</th>
+    <th>入力料金<br>（100万トークンあたり）</th><th>出力料金<br>（100万トークンあたり）</th><th>学習データの時点</th>
+  </tr>
+  <tr><td>Claude Fable 5.2</td><td><code>claude-fable-5-2</code></td><td>1M</td><td>128K</td><td>$8（約1,200円）</td><td>$40（約6,000円）</td><td>2026年6月</td></tr>
+  <tr><td>Claude Opus 5.6</td><td><code>claude-opus-5-6</code></td><td>1M</td><td>128K</td><td>$4（約600円）</td><td>$20（約3,000円）</td><td>2026年10月</td></tr>
+  <tr><td>Claude Sonnet 5.6</td><td><code>claude-sonnet-5-6</code></td><td>1M</td><td>128K</td><td>$2（約300円）</td><td>$10（約1,500円）</td><td>2026年10月</td></tr>
+  <tr><td>Claude Haiku 5.5</td><td><code>claude-haiku-5-5</code></td><td>1M</td><td>128K</td><td>$0.10〜（約15円〜）</td><td>$0.50〜（約75円〜）</td><td>2026年6月</td></tr>
+</table>
+</div>
+<p class="small">※ Opus 5.6 と Sonnet 5.6 を使うには Claude Code v2.1.354 以降が必要です。<br>
+※ 料金は API（従量課金）の場合の単価です。Pro / Max / Ultra プランでは月額固定です（後述）。</p>
+
+<h3>用語の説明</h3>
+<div class="explain">
+  <p><strong>学習データの時点（ナレッジカットオフ）</strong><br>
+  モデルが学習に使ったデータの「ここまで」という時期です。それ以降に起きた出来事や、新しく出たライブラリのバージョンなどは、モデルが自力では知りません。
+  たとえば「2026年10月」なら、2026年10月ごろまでの情報は信頼して使えますが、それより新しい話は調べ直す必要があります。
+  Claude Code ではファイルや Web を読めるため、足りない最新情報は補えます。</p>
+
+  <p><strong>トークンとは</strong><br>
+  AI が文章を処理する単位です。目安として、日本語は1文字がおよそ1〜2トークン、英語は1単語がおよそ1〜1.5トークンです（文章により変わります）。<br>
+  <strong>100万トークン ≒ 日本語でおよそ50万〜100万字</strong>（文庫本の数冊分）と考えてください。</p>
+
+  <p><strong>入力料金と出力料金</strong><br>
+  入力は AI に読ませた量（質問、ファイル、これまでの会話）で、出力は AI が書いた量（回答、コード）です。出力のほうが単価は高く、入力の5倍です。</p>
+</div>
+
+<h3>具体例：1回の作業にいくらかかる？</h3>
+<p>例として、<strong>「コードや資料を約10万トークン（日本語で5万〜10万字ほど）読ませて、約1万トークン（約5千〜1万字）の回答やコードを書かせる」</strong>作業1回分を、API 料金で計算します。</p>
+<div class="scroll">
+<table>
+  <tr><th>モデル</th><th>入力 10万トークン</th><th>出力 1万トークン</th><th>合計（ドル）</th><th>合計（円）</th></tr>
+  <tr><td>Fable 5.2</td><td>$0.80</td><td>$0.40</td><td>$1.20</td><td>約180円</td></tr>
+  <tr><td>Opus 5.6</td><td>$0.40</td><td>$0.20</td><td>$0.60</td><td>約90円</td></tr>
+  <tr><td>Sonnet 5.6</td><td>$0.20</td><td>$0.10</td><td>$0.30</td><td>約45円</td></tr>
+  <tr><td>Haiku 5.5</td><td>$0.01〜</td><td>$0.005〜</td><td>$0.015〜</td><td>約2円〜</td></tr>
+</table>
+</div>
+<p class="small">※ 実際の Claude Code は、ファイルを読み直したり何度もやり取りしたりするため、1つの依頼で上の作業が何回も重なります。
+キャッシュ（読み込み済み内容の再利用）や Batch（半額）で安くなる場合もあります。<br>
+※ 「何時間分の作業」への換算は、作業内容でトークン量が大きく変わるため、正確にはできません。
+プランでは時間ではなく「5時間ごと」「週ごと」の利用上限で管理されます（後述）。</p>
+
+<h2>2. Pro / Max / Ultra プランで使う場合</h2>
+<p>Claude Code は、Claude のサブスクリプションプランに含まれています。API のように使った分だけ払うのではなく、<strong>月額固定で、利用上限の範囲内</strong>で使います。</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>Pro</th><th>Max</th><th>Ultra</th></tr>
+  <tr><td>月額</td>
+      <td>月払い $20（約3,000円）<br>年払い 月あたり $17（約2,550円）<br>※ 年 $200 を一括払い</td>
+      <td>$100（約15,000円）</td>
+      <td>$200（約30,000円）</td></tr>
+  <tr><td>Claude Code</td><td>含まれる</td><td>含まれる</td><td>含まれる</td></tr>
+  <tr><td>5時間ごとの上限</td><td>Pro の基準（1倍）</td><td>Pro の5倍</td><td>5時間上限なし（認証済みアカウント）</td></tr>
+  <tr><td>週ごとの上限</td><td>1倍</td><td>5倍</td><td>10倍</td></tr>
+  <tr><td>Opus / Sonnet / Haiku</td><td>使える</td><td>使える</td><td>使える</td></tr>
+  <tr><td>Fable</td><td>利用クレジット（追加課金）</td><td>週間上限の50%まで</td><td>週間上限の50%まで</td></tr>
+</table>
+</div>
+<ul>
+  <li>上限は Claude（チャット）と Claude Code で<strong>共有</strong>されます。VS Code などから使った分も同じ枠に入ります。</li>
+  <li>Max と Ultra には、Fable 専用の週間上限が別にあります。</li>
+  <li>Max と Ultra に付く月額 API クレジット（Max は月$100、Ultra は月$200）は、Claude Code や Claude アプリでは使えません。</li>
+  <li>5時間または週の上限に達したら、次の枠が回復するまで待つことになります。具体的な「何回まで」の数字は、公式ページに載っていませんでした。</li>
+  <li>Pro・Max・Ultra では、Sonnet 4.6 が 2026年12月17日にモデル一覧から外れました。<code>claude --model claude-sonnet-4-6</code> で起動すれば使えます。</li>
+</ul>
+
+<h2>3. Claude Code のモデル別名（エイリアス）</h2>
+<p>Claude Code では、モデル名の代わりに次の別名を指定できます。</p>
+<div class="scroll">
+<table>
+  <tr><th>別名</th><th>内容</th></tr>
+  <tr><td><code>default</code></td><td>アカウントごとの既定モデルに戻す</td></tr>
+  <tr><td><code>best</code></td><td><code>opus</code> と同じモデル</td></tr>
+  <tr><td><code>fable</code></td><td>最も難しく、長時間かかる作業向けの Fable モデル</td></tr>
+  <tr><td><code>opus</code></td><td>コーディングや複雑な複数ステップ作業の推奨スタート地点</td></tr>
+  <tr><td><code>sonnet</code></td><td>範囲が明確な、軽めの作業向け</td></tr>
+  <tr><td><code>haiku</code></td><td>単純な作業向けの高速・効率的なモデル</td></tr>
+  <tr><td><code>sonnet[1m]</code></td><td><code>sonnet</code> が Sonnet 4.6 のとき、100万トークンのコンテキストで使う</td></tr>
+  <tr><td><code>opus[1m]</code></td><td>長いセッション向けに、100万トークンのコンテキストで Opus を使う</td></tr>
+  <tr><td><code>opusplan</code></td><td>プランモードでは <code>opus</code>、実行時は <code>sonnet</code> に切り替える特別モード</td></tr>
+</table>
+</div>
+
+<h3>Anthropic API 利用時の対応先</h3>
+<table>
+  <tr><th>別名</th><th>対応モデル</th></tr>
+  <tr><td><code>opus</code></td><td>Opus 5.6</td></tr>
+  <tr><td><code>sonnet</code></td><td>Sonnet 5.6</td></tr>
+  <tr><td><code>haiku</code></td><td>Haiku 5.5</td></tr>
+</table>
+<p class="small">※ AWS・Google Cloud・Bedrock・Microsoft Foundry 経由では、<code>haiku</code> は Haiku 4.5 になります。</p>
+
+<h2>4. モデルの切り替え方</h2>
+<table>
+  <tr><th>方法</th><th>やり方</th><th>範囲</th></tr>
+  <tr><td>セッション中</td><td><code>/model sonnet</code>（引数なしで選択画面）</td><td><code>/model</code> は既定値としても保存される</td></tr>
+  <tr><td>起動時</td><td><code>claude --model opus</code></td><td>その起動のみ</td></tr>
+  <tr><td>環境変数</td><td><code>ANTHROPIC_MODEL=opus</code></td><td>その起動のみ</td></tr>
+  <tr><td>設定ファイル</td><td><code>"model": "opus"</code></td><td>恒久的</td></tr>
+</table>
+<p>現在のモデルは <code>/status</code> で確認できます。</p>
+
+<h2>5. 使い分けの目安</h2>
+<p>公式の説明をもとにした目安です。</p>
+<table>
+  <tr><th>やりたいこと</th><th>候補</th></tr>
+  <tr><td>まず迷ったとき、複雑なコーディング</td><td><code>opus</code></td></tr>
+  <tr><td>範囲が明確な軽い作業</td><td><code>sonnet</code></td></tr>
+  <tr><td>単純な作業を速く・安く</td><td><code>haiku</code></td></tr>
+  <tr><td>設計は慎重に、実装は軽快に</td><td><code>opusplan</code></td></tr>
+  <tr><td>特に難しく長時間の作業</td><td><code>fable</code></td></tr>
+</table>
+<p class="small">※ どの Fable モデルも、プランやプロバイダーの既定モデルにはなっていません。</p>
+
+<h2>出典</h2>
+<ul>
+  <li><a href="https://code.claude.com/docs/en/model-config">Claude Code ドキュメント: Model configuration</a></li>
+  <li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Claude API ドキュメント: Models overview</a></li>
+  <li><a href="https://claude.com/pricing">Claude 料金ページ</a></li>
+  <li><a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan">ヘルプ: Pro / Max プランでの Claude Code の利用</a></li>
+</ul>
+
+<footer>情報の取得時点: 2026年12月。本ページは非公式のサンプルです。</footer>
+</body>
+</html>

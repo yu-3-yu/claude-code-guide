@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code モデル早見表 - カード版（2026年12月時点）</title>
+<style>
+  :root {
+    --bg: #faf7f4;
+    --card: #ffffff;
+    --text: #2b2622;
+    --sub: #6b625b;
+    --line: #e8dfd8;
+    --accent: #d97757;
+    --accent-soft: #fbe9e2;
+    --info-bg: #eef5fb;
+    --info-line: #b9d4ec;
+    --warn-bg: #fff8e6;
+    --warn-line: #f0d58c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --card: #292524;
+      --text: #f2ece6;
+      --sub: #b3a9a0;
+      --line: #3d3733;
+      --accent: #e8896b;
+      --accent-soft: #3b2a24;
+      --info-bg: #1e2a35;
+      --info-line: #35506a;
+      --warn-bg: #352e1c;
+      --warn-line: #6b5a25;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Noto Sans JP", "Meiryo", "Hiragino Sans", sans-serif; line-height: 1.7;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 60px; }
+
+  header.hero {
+    background: linear-gradient(135deg, #d97757, #b9562f);
+    color: #fff; padding: 40px 20px 36px; text-align: center;
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  header.hero p { margin: 0; opacity: 0.92; }
+  .tag-date {
+    display: inline-block; margin-top: 12px; padding: 2px 14px;
+    background: rgba(255,255,255,0.22); border-radius: 999px; font-size: 0.9rem;
+  }
+
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 8px; }
+  nav.toc a {
+    text-decoration: none; color: var(--accent); background: var(--card);
+    border: 1px solid var(--line); padding: 4px 14px; border-radius: 999px; font-size: 0.9rem;
+  }
+  nav.toc a:hover { background: var(--accent-soft); }
+
+  .box { padding: 12px 16px; border-radius: 10px; margin: 16px 0; font-size: 0.93rem; }
+  .box.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+  .box.info { background: var(--info-bg); border: 1px solid var(--info-line); }
+  .box p { margin: 6px 0; }
+
+  h2 { margin: 44px 0 14px; font-size: 1.4rem; }
+  h2 span.ico { margin-right: 6px; }
+  h3 { margin: 28px 0 10px; font-size: 1.1rem; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .card .icon { font-size: 2.2rem; line-height: 1; }
+  .card h3 { margin: 8px 0 2px; font-size: 1.2rem; }
+  .card .id { font-family: Consolas, monospace; font-size: 0.8rem; color: var(--sub); word-break: break-all; }
+  .badge {
+    display: inline-block; font-size: 0.75rem; padding: 1px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: bold; margin: 8px 4px 4px 0;
+  }
+  .badge.blue { background: #dcecfa; color: #1f6aa5; }
+  .badge.green { background: #dff3e2; color: #2c7a3f; }
+  .badge.purple { background: #ece3f8; color: #6a43a8; }
+  @media (prefers-color-scheme: dark) {
+    .badge.blue { background: #1f3a52; color: #8fc4ee; }
+    .badge.green { background: #1f3d27; color: #8fd4a0; }
+    .badge.purple { background: #342650; color: #c4a8ee; }
+  }
+  .card dl { margin: 10px 0 0; }
+  .card dt { font-size: 0.78rem; color: var(--sub); margin-top: 8px; }
+  .card dd { margin: 0; font-weight: bold; }
+  .card dd small { font-weight: normal; color: var(--sub); }
+
+  /* コスト棒グラフ */
+  .bars { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 120px; gap: 10px; align-items: center; margin: 10px 0; }
+  .bar-track { background: var(--accent-soft); border-radius: 999px; height: 16px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .bar-val { text-align: right; font-weight: bold; font-size: 0.95rem; }
+
+  .alias-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .alias {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+  }
+  .alias code { font-weight: bold; color: var(--accent); }
+  .alias p { margin: 2px 0 0; font-size: 0.9rem; color: var(--sub); }
+
+  code { font-family: Consolas, monospace; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 10px; }
+  .steps li {
+    counter-increment: s; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 14px 10px 52px; position: relative;
+  }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 14px; top: 10px; width: 28px; height: 28px;
+    background: var(--accent); color: #fff; border-radius: 50%; text-align: center; line-height: 28px; font-weight: bold;
+  }
+
+  .small { font-size: 0.85rem; color: var(--sub); }
+  footer { margin-top: 50px; text-align: center; font-size: 0.85rem; color: var(--sub); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🤖 Claude Code モデル早見表</h1>
+  <p>どのモデルを、どのプランで、どう使う？</p>
+  <span class="tag-date">📅 2026年12月時点</span>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <a href="#models">🧠 現行モデル</a>
+  <a href="#cost">💴 1回の作業コスト</a>
+  <a href="#plans">🎫 プラン</a>
+  <a href="#alias">🏷️ 別名</a>
+  <a href="#switch">🔀 切り替え方</a>
+  <a href="#guide">🧭 使い分け</a>
+</nav>
+
+<div class="box warn">
+  サンプルのため自動更新はしていません。最新の内容は必ず公式ドキュメントで確認してください。<br>
+  円換算は <strong>1ドル = 150円</strong> で計算した概算です（実際の為替や税は含みません）。
+  <a href="index.html">→ シンプルな表形式版はこちら</a>
+</div>
+
+<h2 id="models"><span class="ico">🧠</span>現行モデル一覧</h2>
+<div class="grid">
+  <div class="card">
+    <div class="icon">👑</div>
+    <h3>Claude Fable 5.2</h3>
+    <div class="id">claude-fable-5-2</div>
+    <span class="badge purple">最難関タスク向け</span>
+    <dl>
+      <dt>入力（100万トークンあたり）</dt><dd>$8 <small>約1,200円</small></dd>
+      <dt>出力（100万トークンあたり）</dt><dd>$40 <small>約6,000円</small></dd>
+      <dt>コンテキスト / 最大出力</dt><dd>1M / 128K</dd>
+      <dt>学習データの時点</dt><dd>2026年6月</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <div class="icon">🚀</div>
+    <h3>Claude Opus 5.6</h3>
+    <div class="id">claude-opus-5-6</div>
+    <span class="badge">まずはこれ</span><span class="badge blue">高性能</span>
+    <dl>
+      <dt>入力（100万トークンあたり）</dt><dd>$4 <small>約600円</small></dd>
+      <dt>出力（100万トークンあたり）</dt><dd>$20 <small>約3,000円</small></dd>
+      <dt>コンテキスト / 最大出力</dt><dd>1M / 128K</dd>
+      <dt>学習データの時点</dt><dd>2026年10月</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <div class="icon">⚖️</div>
+    <h3>Claude Sonnet 5.6</h3>
+    <div class="id">claude-sonnet-5-6</div>
+    <span class="badge green">バランス型</span>
+    <dl>
+      <dt>入力（100万トークンあたり）</dt><dd>$2 <small>約300円</small></dd>
+      <dt>出力（100万トークンあたり）</dt><dd>$10 <small>約1,500円</small></dd>
+      <dt>コンテキスト / 最大出力</dt><dd>1M / 128K</dd>
+      <dt>学習データの時点</dt><dd>2026年10月</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <div class="icon">⚡</div>
+    <h3>Claude Haiku 5.5</h3>
+    <div class="id">claude-haiku-5-5</div>
+    <span class="badge blue">最速</span><span class="badge green">低コスト</span>
+    <dl>
+      <dt>入力（100万トークンあたり）</dt><dd>$0.10〜 <small>約15円〜</small></dd>
+      <dt>出力（100万トークンあたり）</dt><dd>$0.50〜 <small>約75円〜</small></dd>
+      <dt>コンテキスト / 最大出力</dt><dd>1M / 128K</dd>
+      <dt>学習データの時点</dt><dd>2026年6月</dd>
+    </dl>
+  </div>
+</div>
+<p class="small">※ Opus 5.6 と Sonnet 5.6 を使うには Claude Code v2.1.354 以降が必要です。料金は API（従量課金）の単価で、Pro / Max / Ultra プランでは月額固定です。</p>
+
+<div class="box info">
+  <p><strong>📖 学習データの時点（ナレッジカットオフ）</strong><br>
+  モデルが学習に使ったデータの「ここまで」という時期です。それ以降の出来事や新しいバージョンは、モデルが自力では知りません。Claude Code はファイルや Web を読めるので、足りない最新情報は補えます。</p>
+  <p><strong>📖 トークン</strong><br>
+  AI が文章を処理する単位です。日本語は1文字がおよそ1〜2トークンが目安です。<strong>100万トークン ≒ 日本語で約50万〜100万字</strong>（文庫本の数冊分）です。</p>
+  <p><strong>📖 入力と出力</strong><br>
+  入力は AI に読ませた量、出力は AI が書いた量です。出力のほうが単価は高く、入力の5倍です。</p>
+</div>
+
+<h2 id="cost"><span class="ico">💴</span>1回の作業にいくらかかる？</h2>
+<p>例：<strong>約10万トークン（日本語で5万〜10万字ほど）を読ませて、約1万トークン（約5千〜1万字）を書かせる</strong>作業1回分を、API 料金で計算しました。</p>
+<div class="bars">
+  <div class="bar-row"><div>👑 Fable 5.2</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">約180円</div></div>
+  <div class="bar-row"><div>🚀 Opus 5.6</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="bar-val">約90円</div></div>
+  <div class="bar-row"><div>⚖️ Sonnet 5.6</div><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><div class="bar-val">約45円</div></div>
+  <div class="bar-row"><div>⚡ Haiku 5.5</div><div class="bar-track"><div class="bar-fill" style="width:1.5%"></div></div><div class="bar-val">約2円〜</div></div>
+</div>
+<p class="small">※ 実際の Claude Code は、ファイルの読み直しや何度ものやり取りで、この作業が何回も重なります。キャッシュや Batch（半額）で安くなる場合もあります。<br>
+※ 「何時間分」への換算は、作業内容でトークン量が大きく変わるため載せていません。プランでは時間ではなく、5時間ごと・週ごとの上限で管理されます。</p>
+
+<h2 id="plans"><span class="ico">🎫</span>Pro / Max / Ultra プランで使う場合</h2>
+<p>Claude Code はサブスクリプションプランに含まれています。使った分だけ払うのではなく、<strong>月額固定で、利用上限の範囲内</strong>で使います。</p>
+<div class="grid">
+  <div class="card">
+    <div class="icon">🌱</div>
+    <h3>Pro</h3>
+    <span class="badge green">Claude Code 込み</span>
+    <dl>
+      <dt>月額</dt><dd>$20 <small>約3,000円</small></dd>
+      <dt>年払い</dt><dd>月あたり $17 <small>約2,550円（年 $200 一括）</small></dd>
+      <dt>5時間 / 週の上限</dt><dd>1倍（基準）</dd>
+      <dt>Fable</dt><dd>利用クレジット（追加課金）</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <div class="icon">🔥</div>
+    <h3>Max</h3>
+    <span class="badge green">Claude Code 込み</span>
+    <dl>
+      <dt>月額</dt><dd>$100 <small>約15,000円</small></dd>
+      <dt>5時間 / 週の上限</dt><dd>Pro の5倍</dd>
+      <dt>Fable</dt><dd>週間上限の50%まで</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <div class="icon">💎</div>
+    <h3>Ultra</h3>
+    <span class="badge green">Claude Code 込み</span>
+    <dl>
+      <dt>月額</dt><dd>$200 <small>約30,000円</small></dd>
+      <dt>5時間の上限</dt><dd>なし <small>（認証済みアカウント）</small></dd>
+      <dt>週の上限</dt><dd>Pro の10倍</dd>
+      <dt>Fable</dt><dd>週間上限の50%まで</dd>
+    </dl>
+  </div>
+</div>
+<ul class="small">
+  <li>Opus / Sonnet / Haiku は、Pro・Max・Ultra のどれでも使えます。</li>
+  <li>上限は Claude（チャット）と Claude Code で<strong>共有</strong>されます。VS Code などから使った分も同じ枠に入ります。</li>
+  <li>Max と Ultra には、Fable 専用の週間上限が別にあります。</li>
+  <li>Max と Ultra に付く月額 API クレジットは、Claude Code や Claude アプリでは使えません。</li>
+  <li>「何回まで使えるか」という具体的な数字は、公式ページに載っていませんでした。</li>
+  <li>Pro・Max・Ultra では、Sonnet 4.6 が 2026年12月17日に一覧から外れました。<code>claude --model claude-sonnet-4-6</code> で起動すれば使えます。</li>
+</ul>
+
+<h2 id="alias"><span class="ico">🏷️</span>モデルの別名（エイリアス）</h2>
+<p>モデル名の代わりに、次の別名を指定できます。</p>
+<div class="alias-grid">
+  <div class="alias"><code>default</code><p>アカウントごとの既定モデルに戻す</p></div>
+  <div class="alias"><code>best</code><p><code>opus</code> と同じモデル</p></div>
+  <div class="alias"><code>fable</code><p>最も難しく、長時間かかる作業向け</p></div>
+  <div class="alias"><code>opus</code><p>コーディングや複雑な複数ステップ作業の推奨スタート地点</p></div>
+  <div class="alias"><code>sonnet</code><p>範囲が明確な、軽めの作業向け</p></div>
+  <div class="alias"><code>haiku</code><p>単純な作業向けの高速・効率的なモデル</p></div>
+  <div class="alias"><code>sonnet[1m]</code><p><code>sonnet</code> が Sonnet 4.6 のとき、100万トークンのコンテキストで使う</p></div>
+  <div class="alias"><code>opus[1m]</code><p>長いセッション向けに、100万トークンのコンテキストで Opus を使う</p></div>
+  <div class="alias"><code>opusplan</code><p>プランモードでは <code>opus</code>、実行時は <code>sonnet</code> に切り替える</p></div>
+</div>
+<h3>Anthropic API 利用時の対応先</h3>
+<p><code>opus</code> = Opus 5.6 ／ <code>sonnet</code> = Sonnet 5.6 ／ <code>haiku</code> = Haiku 5.5</p>
+<p class="small">※ AWS・Google Cloud・Bedrock・Microsoft Foundry 経由では、<code>haiku</code> は Haiku 4.5 になります。</p>
+
+<h2 id="switch"><span class="ico">🔀</span>モデルの切り替え方</h2>
+<ol class="steps">
+  <li><strong>セッション中</strong>：<code>/model sonnet</code>（引数なしで選択画面）<br><span class="small">既定値としても保存されます。</span></li>
+  <li><strong>起動時</strong>：<code>claude --model opus</code><br><span class="small">その起動のみ有効です。</span></li>
+  <li><strong>環境変数</strong>：<code>ANTHROPIC_MODEL=opus</code><br><span class="small">その起動のみ有効です。</span></li>
+  <li><strong>設定ファイル</strong>：<code>"model": "opus"</code><br><span class="small">恒久的に有効です。</span></li>
+</ol>
+<p>現在のモデルは <code>/status</code> で確認できます。</p>
+
+<h2 id="guide"><span class="ico">🧭</span>使い分けの目安</h2>
+<p class="small">公式の説明をもとにした目安です。</p>
+<div class="grid">
+  <div class="card"><div class="icon">🚀</div><h3>迷ったら</h3><p>複雑なコーディングは <code>opus</code></p></div>
+  <div class="card"><div class="icon">⚖️</div><h3>軽い作業</h3><p>範囲が明確なら <code>sonnet</code></p></div>
+  <div class="card"><div class="icon">⚡</div><h3>速く・安く</h3><p>単純な作業は <code>haiku</code></p></div>
+  <div class="card"><div class="icon">🧩</div><h3>設計は慎重に</h3><p>実装は軽快に <code>opusplan</code></p></div>
+  <div class="card"><div class="icon">👑</div><h3>最難関</h3><p>長時間の難しい作業は <code>fable</code></p></div>
+</div>
+<p class="small">※ どの Fable モデルも、プランやプロバイダーの既定モデルにはなっていません。</p>
+
+<h2>📚 出典</h2>
+<ul>
+  <li><a href="https://code.claude.com/docs/en/model-config">Claude Code ドキュメント: Model configuration</a></li>
+  <li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Claude API ドキュメント: Models overview</a></li>
+  <li><a href="https://claude.com/pricing">Claude 料金ページ</a></li>
+  <li><a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan">ヘルプ: Pro / Max プランでの Claude Code の利用</a></li>
+</ul>
+
+<footer>情報の取得時点: 2026年12月。本ページは非公式のサンプルです。</footer>
+</div>
+</body>
+</html>
