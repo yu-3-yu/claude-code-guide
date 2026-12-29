@@ -58,6 +58,15 @@ VS Code の拡張機能で Claude Code を使うための、インストール�
 | [GitHub Actions](team/github-actions.md) | PR 上での利用、自動レビュー |
 | [事例集](team/cases.md) | Stripe、楽天、T-Mobile、Ramp などの公開事例 |
 
+### 💡 活用のコツ
+
+開発者本人や Anthropic のチームが公開している、実践的なコツをまとめています。
+
+| ページ | 内容 |
+|---|---|
+| [Boris Cherny 氏の12のコツ](tips/index.md) | Claude Code の開発者の「今の使い方」。このサイトへの当てはめつき |
+| [Anthropic 公式の上級者向けのコツ](tips/anthropic-tips.md) | 並列作業、計画、Skills、Hooks、権限、定期実行など |
+
 ## HTML 版のサンプル
 
 「モデル」の内容は、見た目違いの HTML 版も用意しています。デザインを試すためのサンプルです。

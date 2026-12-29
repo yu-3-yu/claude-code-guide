@@ -15,6 +15,7 @@ GitHub Pages で公開しています。
 | VS Code 連携 | https://yu-3-yu.github.io/claude-code-models/vscode/ |
 | 自動化 | https://yu-3-yu.github.io/claude-code-models/automation/ |
 | チーム活用 | https://yu-3-yu.github.io/claude-code-models/team/ |
+| 活用のコツ | https://yu-3-yu.github.io/claude-code-models/tips/ |
 | HTML 版（シンプル） | https://yu-3-yu.github.io/claude-code-models/html-samples/index.html |
 | HTML 版（カード） | https://yu-3-yu.github.io/claude-code-models/html-samples/design-card.html |
 
@@ -52,6 +53,10 @@ GitHub Pages で公開しています。
 
 設定ファイルの例は、公式ドキュメントをもとに作った案で、実行して検証したものではありません。
 
+### 活用のコツ
+- Boris Cherny 氏の12のコツ（Qiita の要約をもとに整理。このサイトへの当てはめつき）
+- Anthropic 公式の上級者向けのコツ（サポート記事の整理。公式ドキュメントとの照合つき）
+
 ## ファイル構成
 
 ```
@@ -62,7 +67,8 @@ claude-code-models/
 │   ├─ models/                モデル情報
 │   ├─ vscode/                VS Code 連携
 │   ├─ automation/            自動化
-│   └─ team/                  チーム活用
+│   ├─ team/                  チーム活用
+│   └─ tips/                  活用のコツ
 ├─ html-samples/              モデル情報の HTML 版（デザインを試すためのサンプル）
 │   ├─ index.html             シンプル表版
 │   └─ design-card.html       カード版（アイコン、バッジ、棒グラフ、ダークモード対応）

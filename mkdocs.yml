@@ -73,3 +73,6 @@ nav:
       - MCP とプラグイン: team/mcp-plugins.md
       - GitHub Actions: team/github-actions.md
       - 事例集: team/cases.md
+  - 活用のコツ:
+      - Boris Cherny 氏の12のコツ: tips/index.md
+      - Anthropic 公式の上級者向けのコツ: tips/anthropic-tips.md
