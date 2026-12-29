@@ -10,14 +10,14 @@ GitHub Pages で公開しています。
 
 | 種類 | URL |
 |---|---|
-| トップ（MkDocs） | https://yu-3-yu.github.io/claude-code-models/ |
-| 1. 始める（VS Code 連携） | https://yu-3-yu.github.io/claude-code-models/vscode/ |
-| 2. モデルを選ぶ | https://yu-3-yu.github.io/claude-code-models/models/ |
-| 3. 使いこなす（活用のコツ） | https://yu-3-yu.github.io/claude-code-models/tips/ |
-| 4. 自動化する | https://yu-3-yu.github.io/claude-code-models/automation/ |
-| 5. チームで使う | https://yu-3-yu.github.io/claude-code-models/team/ |
-| HTML 版（シンプル） | https://yu-3-yu.github.io/claude-code-models/html-samples/index.html |
-| HTML 版（カード） | https://yu-3-yu.github.io/claude-code-models/html-samples/design-card.html |
+| トップ（MkDocs） | https://yu-3-yu.github.io/claude-code-guide/ |
+| 1. 始める（VS Code 連携） | https://yu-3-yu.github.io/claude-code-guide/vscode/ |
+| 2. モデルを選ぶ | https://yu-3-yu.github.io/claude-code-guide/models/ |
+| 3. 使いこなす（活用のコツ） | https://yu-3-yu.github.io/claude-code-guide/tips/ |
+| 4. 自動化する | https://yu-3-yu.github.io/claude-code-guide/automation/ |
+| 5. チームで使う | https://yu-3-yu.github.io/claude-code-guide/team/ |
+| HTML 版（シンプル） | https://yu-3-yu.github.io/claude-code-guide/html-samples/index.html |
+| HTML 版（カード） | https://yu-3-yu.github.io/claude-code-guide/html-samples/design-card.html |
 
 ## 載せている内容
 
@@ -65,7 +65,7 @@ GitHub Pages で公開しています。
 ## ファイル構成
 
 ```
-claude-code-models/            ※サイト名は「Claude Code 徹底活用」（リポジトリ名は初期の名前のまま）
+claude-code-guide/             サイト名は「Claude Code 徹底活用」
 ├─ mkdocs.yml                 MkDocs の設定とナビ（Material for MkDocs）
 ├─ docs/                      MkDocs のページ（Markdown）。学ぶ順番に 1〜5
 │   ├─ index.md               トップ（読む順番、全ページの案内）

@@ -1,7 +1,7 @@
 # チーム活用：全体像
 
 Claude Code を1人で使うだけでなく、**チーム全員が同じ土台で使う**ための仕組みと実践例をまとめます。
-このセクションの例は、このサイトのリポジトリ（`claude-code-models`）を題材にしています。
+このセクションの例は、このサイトのリポジトリ（`claude-code-guide`）を題材にしています。
 
 !!! warning "例の扱いについて"
     設定ファイルの例は、公式ドキュメントの仕様をもとに、このリポジトリ向けに作成した案です。
@@ -81,7 +81,7 @@ flowchart TB
 ## 題材：このサイトのリポジトリ
 
 ```text
-claude-code-models/
+claude-code-guide/
 ├─ mkdocs.yml              MkDocs の設定
 ├─ docs/                   MkDocs のページ（Markdown）
 │   ├─ index.md            ホーム

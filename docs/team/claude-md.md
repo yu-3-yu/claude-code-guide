@@ -39,10 +39,10 @@
 
 ## このリポジトリ向けの CLAUDE.md 例
 
-`claude-code-models/CLAUDE.md`
+`claude-code-guide/CLAUDE.md`
 
 ```markdown
-# claude-code-models
+# claude-code-guide
 
 Claude Code のモデル情報を日本語でまとめる、GitHub Pages のサンプルサイト。
 
