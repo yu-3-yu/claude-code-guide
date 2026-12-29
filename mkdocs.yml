@@ -49,6 +49,17 @@ nav:
       - プラン: models/plans.md
       - 別名と切り替え方: models/aliases.md
       - 使い分けとコスト: models/guide.md
+  - VS Code 連携:
+      - はじめかた: vscode/index.md
+      - 基本操作: vscode/usage.md
+      - フォルダとセッション: vscode/sessions.md
+      - トラブルシューティング: vscode/troubleshooting.md
+  - 自動化:
+      - 全体像: automation/index.md
+      - 非対話実行: automation/headless.md
+      - スケジュール実行: automation/scheduling.md
+      - コストの管理: automation/cost.md
+      - このリポジトリ向けのレシピ: automation/recipes.md
   - チーム活用:
       - 全体像: team/index.md
       - CLAUDE.md と設定: team/claude-md.md

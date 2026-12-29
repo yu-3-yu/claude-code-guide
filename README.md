@@ -12,6 +12,8 @@ GitHub Pages で公開しています。
 |---|---|
 | トップ（MkDocs） | https://yu-3-yu.github.io/claude-code-models/ |
 | モデル | https://yu-3-yu.github.io/claude-code-models/models/ |
+| VS Code 連携 | https://yu-3-yu.github.io/claude-code-models/vscode/ |
+| 自動化 | https://yu-3-yu.github.io/claude-code-models/automation/ |
 | チーム活用 | https://yu-3-yu.github.io/claude-code-models/team/ |
 | HTML 版（シンプル） | https://yu-3-yu.github.io/claude-code-models/html-samples/index.html |
 | HTML 版（カード） | https://yu-3-yu.github.io/claude-code-models/html-samples/design-card.html |
@@ -24,6 +26,19 @@ GitHub Pages で公開しています。
 - Pro / Max / Ultra プランでの使い方
 - モデルの別名（エイリアス）と切り替え方
 - 使い分けの目安、1回の作業にかかるコストの例
+
+### VS Code 連携
+- はじめかた（必要なもの、インストール、サインイン）
+- 基本操作（@ 参照、権限モード、計画モード、ショートカット）
+- フォルダとセッション（フォルダを開くと会話が変わる理由、履歴、CLI との併用）
+- トラブルシューティング（Git や `claude` が見つからない、ログインできない）
+
+### 自動化
+- 全体像（4つの方法と選び方）
+- 非対話実行（`claude -p`、出力形式、権限、上限）
+- スケジュール実行（`/loop`、クラウド、デスクトップ、GitHub Actions の cron）
+- コストの管理
+- このリポジトリ向けのレシピ
 
 ### チーム活用
 - 全体像と導入の順番
@@ -44,6 +59,8 @@ claude-code-models/
 ├─ docs/                      MkDocs のページ（Markdown）
 │   ├─ index.md               トップ
 │   ├─ models/                モデル情報
+│   ├─ vscode/                VS Code 連携
+│   ├─ automation/            自動化
 │   └─ team/                  チーム活用
 ├─ html-samples/              モデル情報の HTML 版（デザインを試すためのサンプル）
 │   ├─ index.html             シンプル表版

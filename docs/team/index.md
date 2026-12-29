@@ -19,7 +19,7 @@ Claude Code を1人で使うだけでなく、**チーム全員が同じ土台�
 | **Hooks** | `.claude/settings.json` | 特定のタイミングで自動実行・ブロックする | [Hooks](hooks.md) |
 | **MCP** | `.mcp.json` | 外部ツールを全員で共通化する | [MCP とプラグイン](mcp-plugins.md) |
 | **プラグイン** | `.claude-plugin/` | 上記をまとめて配布する | [MCP とプラグイン](mcp-plugins.md) |
-| **GitHub Actions** | `.github/workflows/` | PR や Issue 上で Claude を動かす | [GitHub Actions](github-actions.md) |
+| **GitHub Actions** | `.github/workflows/` | PR や Issue 上で Claude を動かす | [GitHub Actions](github-actions.md)、[自動化](../automation/index.md) |
 
 ## 「お願い」と「強制」を区別する
 

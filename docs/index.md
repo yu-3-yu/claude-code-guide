@@ -19,6 +19,29 @@ Claude Code で使えるモデルの違い、料金、プラン、切り替え�
 | [別名と切り替え方](models/aliases.md) | `opus`、`sonnet` などの別名、`/model` の使い方 |
 | [使い分けとコスト](models/guide.md) | 使い分けの目安、1回の作業にかかる金額の例 |
 
+### 💻 VS Code 連携
+
+VS Code の拡張機能で Claude Code を使うための、インストールから操作、つまずきやすい点までをまとめています。
+
+| ページ | 内容 |
+|---|---|
+| [はじめかた](vscode/index.md) | 必要なもの、インストール、サインイン |
+| [基本操作](vscode/usage.md) | @ 参照、権限モード、計画モード、ショートカット |
+| [フォルダとセッション](vscode/sessions.md) | フォルダを開くと会話が変わる理由、履歴、CLI との併用 |
+| [トラブルシューティング](vscode/troubleshooting.md) | Git や `claude` が見つからない、ログインできない |
+
+### ⚙️ 自動化
+
+画面を使わず、スクリプトやスケジュールから Claude Code を動かす方法をまとめています。
+
+| ページ | 内容 |
+|---|---|
+| [全体像](automation/index.md) | 4つの方法と選び方、無人で動かすときの心得 |
+| [非対話実行](automation/headless.md) | `claude -p`、出力形式、権限、上限 |
+| [スケジュール実行](automation/scheduling.md) | `/loop`、クラウド、デスクトップ、GitHub Actions の cron |
+| [コストの管理](automation/cost.md) | 使用量の確認、上限の付け方 |
+| [このリポジトリ向けのレシピ](automation/recipes.md) | 整合性チェック、毎週の点検などの例 |
+
 ### 👥 チーム活用
 
 チーム全員が同じ土台で Claude Code を使うための仕組みと、実践例をまとめています。
